@@ -12,10 +12,34 @@ const findByEmail = async (email: string) => {
   return result[0];
 };
 
- const createUser = async (user: {
+const findById = async (id: string) => {
+  const result = await db
+    .select()
+    .from(users)
+    .where(eq(users.id, id))
+    .limit(1);
+
+  return result[0];
+};
+
+const findByProviderId = async (providerId: string) => {
+  const result = await db
+    .select()
+    .from(users)
+    .where(eq(users.providerId, providerId))
+    .limit(1);
+
+  return result[0];
+};
+
+const createUser = async (user: {
   name: string;
   email: string;
-  password: string;
+  password: string | null;
+  provider?: string;
+  providerId?: string | null;
+  avatar?: string | null;
+  emailVerified?: boolean;
 }) => {
   const result = await db
     .insert(users)
@@ -29,13 +53,9 @@ const findByEmail = async (email: string) => {
   return result[0];
 };
 
-const findById = async (id: string) => {
-  const result = await db
-    .select()
-    .from(users)
-    .where(eq(users.id, id))
-    .limit(1);
-  return result[0];
-}
-
-export { findByEmail, createUser, findById };
+export {
+  findByEmail,
+  findById,
+  findByProviderId,
+  createUser,
+};

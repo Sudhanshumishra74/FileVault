@@ -11,5 +11,7 @@ router.post("/register", validate(registerSchema), authController.registerUser);
 router.post("/login", validate(loginSchema), authController.loginUser);
 router.post("/logout", authController.logoutUser);
 router.get("/me", authenticateUser, authController.getCurrentUser);
+router.get("/google",authController.googleAuth);
 
+router.get( "/google/callback",authController.googleCallback);
 export { router as authRoutes };

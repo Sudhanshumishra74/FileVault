@@ -37,3 +37,4 @@ export const loginSchema = z.object({
       error: "Password must be at least 8 characters long",
     }),
 });
+

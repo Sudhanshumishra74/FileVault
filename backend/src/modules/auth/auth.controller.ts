@@ -1,6 +1,9 @@
 import * as authService from "./auth.service.js";
 import type { Request, Response , CookieOptions} from "express";
 import ApiResponse from "../../common/utils/ApiResponse.js";
+import oauth2Client from "../../common/utils/googleOAuth.js";
+import ApiError from "../../common/utils/ApiError.js";
+
 
 
 const isProduction = process.env.NODE_ENV === "production";
@@ -107,10 +110,58 @@ const getCurrentUser = async (req: Request, res: Response) => {
   );
 };
 
+/*==================== google auth ====================*/
+const googleAuth = (req: Request, res: Response) => {
+  const url = oauth2Client.generateAuthUrl({
+    access_type: "offline",
+    scope: ["openid", "email", "profile"],
+  });
+
+  return res.redirect(url);
+};
+
+const googleCallback = async (req: Request, res: Response) => {
+  const { code } = req.query;
+
+  if (typeof code !== "string") {
+    throw ApiError.badRequest("Google authorization code is missing");
+  }
+
+  const { tokens } = await oauth2Client.getToken(code);
+
+ 
+  oauth2Client.setCredentials(tokens);
+
+  const result = await authService.googleLogin(tokens);
+
+  res.cookie(
+    "accessToken",
+    result.accessToken,
+    accessCookieOptions
+  );
+
+  res.cookie(
+    "refreshToken",
+    result.refreshToken,
+    refreshCookieOptions
+  );
+
+  return ApiResponse.ok(
+    res,
+    "Google login successful",
+    null
+  );
+};
+
+/*==================== google auth code end ====================*/
+
 export {
   registerUser,
   loginUser,
  logoutUser,
-  getCurrentUser
-
+  getCurrentUser,
+  googleAuth,
+  googleCallback
 };
+ 
+

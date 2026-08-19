@@ -40,6 +40,7 @@
     "dotenv": "^17.4.2",
     "drizzle-orm": "^0.45.2",
     "express": "^5.2.1",
+    "googleapis": "^175.0.0",
     "jsonwebtoken": "^9.0.3",
     "postgres": "^3.4.9",
     "zod": "^4.4.3"
