@@ -28,6 +28,7 @@
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",
+    "@types/multer": "^2.2.0",
     "@types/node": "^26.1.2",
     "drizzle-kit": "^0.31.10",
     "tsx": "^4.23.9",
@@ -42,6 +43,7 @@
     "express": "^5.2.1",
     "googleapis": "^175.0.0",
     "jsonwebtoken": "^9.0.3",
+    "multer": "^2.2.0",
     "postgres": "^3.4.9",
     "zod": "^4.4.3"
   }

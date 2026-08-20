@@ -146,11 +146,7 @@ const googleCallback = async (req: Request, res: Response) => {
     refreshCookieOptions
   );
 
-  return ApiResponse.ok(
-    res,
-    "Google login successful",
-    null
-  );
+  return res.redirect("http://localhost:5173/auth/success");
 };
 
 /*==================== google auth code end ====================*/

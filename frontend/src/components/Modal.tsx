@@ -1,0 +1,3 @@
+import { AnimatePresence, motion } from 'framer-motion';
+import { X } from 'lucide-react';
+export function Modal({ open, title, children, onClose, wide = false }: { open: boolean; title: string; children: React.ReactNode; onClose: () => void; wide?: boolean }) { return <AnimatePresence>{open && <div className="modal-layer"><motion.div className={`modal ${wide ? 'modal-wide' : ''}`} initial={{ opacity: 0, y: 14, scale: .98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 14 }}><div className="modal-head"><h2>{title}</h2><button className="icon-button" onClick={onClose}><X size={18} /></button></div>{children}</motion.div></div>}</AnimatePresence>; }
